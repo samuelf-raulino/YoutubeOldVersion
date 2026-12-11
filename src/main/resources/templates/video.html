@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>YouTube - Assistir vídeo</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #e5ecf5;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+            font-size: 13px;
+        }
+
+        a {
+            color: #0033cc;
+        }
+
+        a:hover {
+            color: #cc0000;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: linear-gradient(#4b83b5, #255b91);
+            border-bottom: 3px solid #cc0000;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            width: 950px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 34px;
+            font-weight: bold;
+            letter-spacing: -2px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            background: #cc0000;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        .home-link {
+            color: white;
+            background: #386f9f;
+            border: 1px solid #6c99bd;
+            padding: 8px 12px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .home-link:hover {
+            background: #cc0000;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .container {
+            width: 950px;
+            margin: 20px auto;
+        }
+
+        .video-title {
+            background: white;
+            border: 1px solid #b7c9dc;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+
+        .video-title h1 {
+            font-size: 21px;
+            color: #003366;
+            margin: 0;
+        }
+
+        /* PLAYER */
+
+        .player-container {
+            background: #222;
+            border: 1px solid #111;
+            padding: 10px;
+            text-align: center;
+        }
+
+        iframe {
+            display: block;
+            width: 100%;
+            max-width: 640px;
+            height: 360px;
+            margin: auto;
+            border: none;
+        }
+
+        /* VIDEO INFORMATION */
+
+        .video-information {
+            background: white;
+            border: 1px solid #b7c9dc;
+            margin-top: 12px;
+        }
+
+        .information-header {
+            background: #d4e3f3;
+            border-bottom: 1px solid #a8bfd8;
+            padding: 9px 12px;
+            color: #003366;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .information-content {
+            padding: 15px;
+        }
+
+        .video-description {
+            font-size: 13px;
+            line-height: 19px;
+            margin: 12px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 12px;
+            color: #666;
+        }
+
+        .video-meta strong {
+            color: #333;
+        }
+
+        /* LIKES */
+
+        .like-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 15px;
+            background: #f1f5fa;
+            border: 1px solid #d0dce8;
+            padding: 12px;
+        }
+
+        .like-button {
+            background: #e8f0fa;
+            border: 1px solid #a8bfd8;
+            padding: 8px 15px;
+            font-weight: bold;
+            color: #003366;
+            cursor: pointer;
+        }
+
+        .like-button:hover {
+            background: #d4e3f3;
+            border-color: #668db5;
+        }
+
+        .like-count {
+            color: #555;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            width: 950px;
+            margin: 30px auto;
+            padding: 15px;
+            border-top: 1px solid #b7c9dc;
+            color: #777;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        @media (max-width: 980px) {
+            .header-content,
+            .container,
+            .footer {
+                width: 95%;
+            }
+
+            iframe {
+                height: auto;
+                aspect-ratio: 16 / 9;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .header-content {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .video-meta {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .like-area {
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+
+            <a href="/home" class="logo">
+                <span>You</span>Tube
+            </a>
+
+            <a href="/home" class="home-link">
+                Home
+            </a>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- TÍTULO -->
+
+        <section class="video-title">
+            <h1 th:text="${titulo}">
+                Título do vídeo
+            </h1>
+        </section>
+
+        <!-- PLAYER -->
+
+        <section class="player-container">
+
+            <iframe
+                th:src="@{'https://www.youtube.com/embed/' + ${url}}"
+                allowfullscreen>
+            </iframe>
+
+        </section>
+
+        <!-- INFORMAÇÕES -->
+
+        <section class="video-information">
+
+            <div class="information-header">
+                Informações do vídeo
+            </div>
+
+            <div class="information-content">
+
+                <div class="video-meta">
+
+                    <span>
+                        <strong>Visualizações:</strong>
+                        <span th:text="${views}">0</span>
+                    </span>
+
+                    <span>
+                        <strong>Enviado em:</strong>
+                        <span th:text="${data}">Data</span>
+                    </span>
+
+                    <span>
+                        <strong>Enviado por:</strong>
+                        <span th:text="${username}">Usuário</span>
+                    </span>
+
+                </div>
+
+                <div class="video-description">
+                    <strong>Descrição:</strong>
+
+                    <p th:text="${descricao}">
+                        Descrição do vídeo.
+                    </p>
+                </div>
+
+                <!-- LIKES -->
+
+                <div class="like-area">
+
+                    <strong>
+                        Gostou deste vídeo?
+                    </strong>
+
+                    <button
+                        type="button"
+                        class="like-button"
+                        th:onclick="'darLike(' + ${id} + ')'">
+
+                        👍 Gostei
+
+                        <span
+                            id="likes-num"
+                            class="like-count"
+                            th:text="${likes}">
+                            0
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        YouTube © 2005 - Broadcast Yourself.
+    </footer>
+
+    <script th:inline="javascript">
+
+        function darLike(id) {
+
+            fetch("/video/like/" + id, {
+                method: "POST"
+            })
+
+            .then(response => response.text())
+
+            .then(resposta => {
+
+                if (resposta === "LOGIN") {
+                    window.location.href = "/login";
+                    return;
+                }
+
+                document.getElementById("likes-num").innerText = resposta;
+
+            })
+
+            .catch(error => {
+                console.error("Erro ao curtir vídeo:", error);
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

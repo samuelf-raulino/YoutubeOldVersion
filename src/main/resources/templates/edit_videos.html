@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>YouTube - Editar vídeo</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #e5ecf5;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+            font-size: 13px;
+        }
+
+        a {
+            color: #0033cc;
+        }
+
+        a:hover {
+            color: #cc0000;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: linear-gradient(#4b83b5, #255b91);
+            border-bottom: 3px solid #cc0000;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            width: 950px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 34px;
+            font-weight: bold;
+            letter-spacing: -2px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            background: #cc0000;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        .home-link {
+            color: white;
+            background: #386f9f;
+            border: 1px solid #6c99bd;
+            padding: 8px 12px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .home-link:hover {
+            background: #cc0000;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .container {
+            width: 950px;
+            margin: 35px auto;
+        }
+
+        .edit-box {
+            width: 550px;
+            margin: auto;
+            background: white;
+            border: 1px solid #b7c9dc;
+        }
+
+        .edit-title {
+            background: #d4e3f3;
+            border-bottom: 1px solid #a8bfd8;
+            padding: 12px 15px;
+            color: #003366;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .edit-content {
+            padding: 25px;
+        }
+
+        .description {
+            color: #666;
+            margin-bottom: 22px;
+            line-height: 18px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+            color: #444;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #aab9c9;
+            background: #fafafa;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #336699;
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .update-button {
+            background: #cc0000;
+            color: white;
+            border: 1px solid #990000;
+            padding: 9px 22px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .update-button:hover {
+            background: #a90000;
+        }
+
+        /* DELETE */
+
+        .delete-section {
+            background: #f1f5fa;
+            border-top: 1px solid #d4dce5;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .delete-section p {
+            color: #666;
+            margin: 0;
+        }
+
+        .delete-button {
+            background: #e8e8e8;
+            color: #990000;
+            border: 1px solid #bbb;
+            padding: 7px 15px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .delete-button:hover {
+            background: #cc0000;
+            color: white;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            width: 950px;
+            margin: 30px auto;
+            padding: 15px;
+            border-top: 1px solid #b7c9dc;
+            color: #777;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        @media (max-width: 980px) {
+            .header-content,
+            .container,
+            .footer {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header-content {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .edit-box {
+                width: 100%;
+            }
+
+            .delete-section {
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+
+            <a href="/home" class="logo">
+                <span>You</span>Tube
+            </a>
+
+            <a href="/home" class="home-link">
+                Home
+            </a>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="edit-box">
+
+            <div class="edit-title">
+                Editar vídeo
+            </div>
+
+            <div class="edit-content">
+
+                <p class="description">
+                    Atualize as informações do seu vídeo.
+                    As alterações serão salvas após o envio.
+                </p>
+
+                <form method="post">
+
+                    <div class="form-group">
+                        <label for="URL">URL do vídeo:</label>
+
+                        <input
+                            type="text"
+                            id="URL"
+                            name="URL"
+                            th:value="${url}"
+                            placeholder="Insira a URL do vídeo"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Titulo">Título:</label>
+
+                        <input
+                            type="text"
+                            id="Titulo"
+                            name="Titulo"
+                            th:value="${titulo}"
+                            placeholder="Título do vídeo"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Descricao">Descrição:</label>
+
+                        <textarea
+                            id="Descricao"
+                            name="Descricao"
+                            th:text="${descricao}"
+                            placeholder="Descreva seu vídeo"></textarea>
+                    </div>
+
+                    <button type="submit" class="update-button">
+                        Atualizar vídeo
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="delete-section">
+
+                <p>Deseja remover este vídeo permanentemente?</p>
+
+                <a
+                    th:href="@{/deletevideos/{id}(id=${id})}"
+                    class="delete-button">
+                    Excluir vídeo
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        YouTube © 2005 - Broadcast Yourself.
+    </footer>
+
+</body>
+</html>

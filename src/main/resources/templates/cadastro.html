@@ -1,0 +1,291 @@
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>YouTube - Cadastro</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #e5ecf5;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+            font-size: 13px;
+        }
+
+        a {
+            color: #0033cc;
+        }
+
+        a:hover {
+            color: #cc0000;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: linear-gradient(#4b83b5, #255b91);
+            border-bottom: 3px solid #cc0000;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            width: 950px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 34px;
+            font-weight: bold;
+            letter-spacing: -2px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            background: #cc0000;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        .home-link {
+            color: white;
+            background: #386f9f;
+            border: 1px solid #6c99bd;
+            padding: 8px 12px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .home-link:hover {
+            background: #cc0000;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .container {
+            width: 950px;
+            margin: 35px auto;
+        }
+
+        .register-box {
+            width: 480px;
+            margin: auto;
+            background: white;
+            border: 1px solid #b7c9dc;
+        }
+
+        .register-title {
+            background: #d4e3f3;
+            border-bottom: 1px solid #a8bfd8;
+            padding: 12px 15px;
+            color: #003366;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .register-content {
+            padding: 25px;
+        }
+
+        .welcome-text {
+            color: #666;
+            line-height: 18px;
+            margin: 0 0 22px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #aab9c9;
+            background: #fafafa;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #336699;
+            background: white;
+        }
+
+        .register-button {
+            background: #cc0000;
+            color: white;
+            border: 1px solid #990000;
+            padding: 9px 22px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .register-button:hover {
+            background: #a90000;
+        }
+
+        /* FOOTER BOX */
+
+        .register-footer {
+            background: #f1f5fa;
+            border-top: 1px solid #d4dce5;
+            padding: 12px;
+            text-align: center;
+            color: #666;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            width: 950px;
+            margin: 30px auto;
+            padding: 15px;
+            border-top: 1px solid #b7c9dc;
+            color: #777;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        @media (max-width: 980px) {
+            .header-content,
+            .container,
+            .footer {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .header-content {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .register-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+
+            <a href="/home" class="logo">
+                <span>You</span>Tube
+            </a>
+
+            <a href="/home" class="home-link">
+                Home
+            </a>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="register-box">
+
+            <div class="register-title">
+                Criar uma conta
+            </div>
+
+            <div class="register-content">
+
+                <p class="welcome-text">
+                    Crie sua conta no YouTube e comece a compartilhar
+                    seus vídeos com o mundo!
+                </p>
+
+                <form method="post">
+
+                    <div class="form-group">
+                        <label for="nome">Nome completo:</label>
+
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            placeholder="Digite seu nome"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="usuario">Nome de usuário:</label>
+
+                        <input
+                            type="text"
+                            id="usuario"
+                            name="usuario"
+                            placeholder="Escolha um nome de usuário"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail:</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Digite seu e-mail"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="senha">Senha:</label>
+
+                        <input
+                            type="password"
+                            id="senha"
+                            name="senha"
+                            placeholder="Crie uma senha"
+                            required>
+                    </div>
+
+                    <button type="submit" class="register-button">
+                        Criar minha conta
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="register-footer">
+                Já possui uma conta?
+                <a href="/login">Faça login</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        YouTube © 2005 - Broadcast Yourself.
+    </footer>
+
+</body>
+</html>
+```

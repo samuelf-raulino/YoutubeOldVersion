@@ -1,0 +1,421 @@
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>YouTube - Editar Canal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #e5ecf5;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+            font-size: 13px;
+        }
+
+        a {
+            color: #0033cc;
+        }
+
+        a:hover {
+            color: #cc0000;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: linear-gradient(#4b83b5, #255b91);
+            border-bottom: 3px solid #cc0000;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            width: 950px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 34px;
+            font-weight: bold;
+            letter-spacing: -2px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            background: #cc0000;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        .home-link {
+            color: white;
+            background: #386f9f;
+            border: 1px solid #6c99bd;
+            padding: 8px 12px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .home-link:hover {
+            background: #cc0000;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .container {
+            width: 950px;
+            margin: 30px auto;
+        }
+
+        .page-title {
+            background: white;
+            border: 1px solid #b7c9dc;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .page-title h1 {
+            color: #003366;
+            font-size: 22px;
+            margin: 0 0 5px;
+        }
+
+        .page-title p {
+            color: #666;
+            margin: 0;
+        }
+
+        .editor-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 15px;
+            align-items: start;
+        }
+
+        /* FORM */
+
+        .editor-box {
+            background: white;
+            border: 1px solid #b7c9dc;
+        }
+
+        .box-title {
+            background: #d4e3f3;
+            border-bottom: 1px solid #a8bfd8;
+            padding: 11px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #003366;
+        }
+
+        .form-content {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #aab9c9;
+            background: #fafafa;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #336699;
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .help-text {
+            display: block;
+            color: #888;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .save-button {
+            background: #cc0000;
+            color: white;
+            border: 1px solid #990000;
+            padding: 9px 20px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .save-button:hover {
+            background: #a90000;
+        }
+
+        /* PREVIEW */
+
+        .preview-box {
+            background: white;
+            border: 1px solid #b7c9dc;
+        }
+
+        .preview-banner {
+            height: 110px;
+            background: #386f9f;
+            overflow: hidden;
+        }
+
+        .preview-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-profile {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 85px;
+            height: 85px;
+            border: 3px solid white;
+            outline: 1px solid #ccc;
+            border-radius: 3px;
+            object-fit: cover;
+            background: #dce5ef;
+        }
+
+        .preview-profile h3 {
+            color: #003366;
+            margin: 10px 0 5px;
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .preview-profile p {
+            color: #666;
+            line-height: 17px;
+            overflow-wrap: anywhere;
+        }
+
+        .preview-note {
+            background: #f1f5fa;
+            border-top: 1px solid #d4dce5;
+            padding: 12px;
+            color: #777;
+            font-size: 11px;
+            line-height: 16px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            width: 950px;
+            margin: 30px auto;
+            padding: 15px;
+            border-top: 1px solid #b7c9dc;
+            color: #777;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        @media (max-width: 980px) {
+            .header-content,
+            .container,
+            .footer {
+                width: 95%;
+            }
+
+            .editor-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .header-content {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+
+            <a href="/home" class="logo">
+                <span>You</span>Tube
+            </a>
+
+            <a href="/home" class="home-link">
+                Home
+            </a>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="page-title">
+            <h1>Editar meu canal</h1>
+            <p>Personalize a aparência e as informações do seu canal.</p>
+        </section>
+
+        <div class="editor-layout">
+
+            <!-- FORMULÁRIO -->
+
+            <section class="editor-box">
+
+                <div class="box-title">
+                    Personalização do canal
+                </div>
+
+                <div class="form-content">
+
+                    <form method="post">
+
+                        <div class="form-group">
+                            <label for="banner">Banner do canal:</label>
+
+                            <input
+                                type="text"
+                                id="banner"
+                                name="banner"
+                                th:value="${banner}"
+                                placeholder="URL da imagem do banner">
+
+                            <span class="help-text">
+                                Insira o endereço de uma imagem para o banner.
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="imagem_perfil">Imagem de perfil:</label>
+
+                            <input
+                                type="text"
+                                id="imagem_perfil"
+                                name="imagem_perfil"
+                                th:value="${imagem_perfil}"
+                                placeholder="URL da imagem de perfil">
+
+                            <span class="help-text">
+                                Insira o endereço da imagem do seu perfil.
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="titulo">Nome do canal:</label>
+
+                            <input
+                                type="text"
+                                id="titulo"
+                                name="titulo"
+                                th:value="${titulo}"
+                                placeholder="Nome do seu canal"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descricao">Descrição:</label>
+
+                            <textarea
+                                id="descricao"
+                                name="descricao"
+                                th:text="${descricao}"
+                                placeholder="Conte um pouco sobre seu canal"></textarea>
+                        </div>
+
+                        <button type="submit" class="save-button">
+                            Salvar alterações
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+            <!-- PRÉ-VISUALIZAÇÃO -->
+
+            <aside class="preview-box">
+
+                <div class="box-title">
+                    Pré-visualização
+                </div>
+
+                <div class="preview-banner">
+                    <img
+                        th:if="${banner != null and !banner.isEmpty()}"
+                        th:src="${banner}"
+                        alt="Banner do canal">
+                </div>
+
+                <div class="preview-profile">
+
+                    <img
+                        class="profile-image"
+                        th:if="${imagem_perfil != null and !imagem_perfil.isEmpty()}"
+                        th:src="${imagem_perfil}"
+                        alt="Imagem de perfil">
+
+                    <div
+                        class="profile-image"
+                        th:unless="${imagem_perfil != null and !imagem_perfil.isEmpty()}">
+                    </div>
+
+                    <h3 th:text="${titulo}">
+                        Nome do canal
+                    </h3>
+
+                    <p th:text="${descricao}">
+                        Descrição do canal.
+                    </p>
+
+                </div>
+
+                <div class="preview-note">
+                    Esta é uma pré-visualização da identidade do seu canal.
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        YouTube © 2005 - Broadcast Yourself.
+    </footer>
+
+</body>
+</html>
+```

@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>YouTube - Home</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #e5ecf5;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+            font-size: 13px;
+        }
+
+        a {
+            color: #0033cc;
+            text-decoration: underline;
+        }
+
+        a:hover {
+            color: #cc0000;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: linear-gradient(#4b83b5, #255b91);
+            border-bottom: 3px solid #cc0000;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            width: 950px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 34px;
+            font-weight: bold;
+            letter-spacing: -2px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            background: #cc0000;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: white;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .navigation a {
+            color: white;
+            font-weight: bold;
+            padding: 8px 10px;
+            text-decoration: none;
+            background: #386f9f;
+            border: 1px solid #6c99bd;
+        }
+
+        .navigation a:hover {
+            background: #cc0000;
+        }
+
+        /* MAIN */
+
+        .container {
+            width: 950px;
+            margin: 20px auto;
+        }
+
+        .welcome {
+            background: white;
+            border: 1px solid #b7c9dc;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .welcome h1 {
+            font-size: 22px;
+            color: #003366;
+            margin: 0 0 8px;
+        }
+
+        .welcome p {
+            margin: 0;
+            color: #666;
+        }
+
+        /* SECTION */
+
+        .section-title {
+            background: #d4e3f3;
+            border: 1px solid #a8bfd8;
+            padding: 8px 12px;
+            font-size: 16px;
+            color: #003366;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        /* VIDEO GRID */
+
+        .videos {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .video {
+            background: white;
+            border: 1px solid #bdcbd9;
+            padding: 8px;
+            min-width: 0;
+        }
+
+        .thumbnail {
+            height: 110px;
+            background: #dce5ef;
+            border: 1px solid #aaa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #66809a;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .video h2 {
+            font-size: 14px;
+            margin: 5px 0;
+            line-height: 18px;
+        }
+
+        .video p {
+            color: #666;
+            font-size: 12px;
+            line-height: 17px;
+            margin: 5px 0 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .video-button {
+            display: inline-block;
+            background: #e8f0fa;
+            border: 1px solid #a8bfd8;
+            padding: 5px 10px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .video-button:hover {
+            background: #cc0000;
+            color: white;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            width: 950px;
+            margin: 30px auto;
+            padding: 15px;
+            border-top: 1px solid #b7c9dc;
+            color: #777;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        @media (max-width: 980px) {
+            .header-content,
+            .container,
+            .footer {
+                width: 95%;
+            }
+
+            .videos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .header-content {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .navigation {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .videos {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+
+            <a href="/home" class="logo">
+                <span>You</span>Tube
+            </a>
+
+            <nav class="navigation">
+
+                <a href="/home">Home</a>
+
+                <div th:if="${usuario == 'Visitante'}">
+                    <a href="/login">Login</a>
+                    <a href="/cadastro">Cadastro</a>
+                </div>
+
+                <div th:unless="${usuario == 'Visitante'}">
+                    <a href="/logout">Logout</a>
+                </div>
+
+                  <div th:if="${usuario != 'Visitante'}">
+                    <!-- <a href="/channel">Canal</a>  -->
+                    <a href="/addvideos">Enviar vídeo</a>
+                </div> 
+
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+
+            <h1>Bem-vindo ao YouTube!</h1>
+
+            <p>
+                Olá, <strong th:text="${usuario}">Visitante</strong>!
+                Compartilhe seus vídeos com o mundo.
+            </p>
+
+        </section>
+
+        <div class="section-title">
+            Vídeos recentes
+        </div>
+
+        <section class="videos">
+
+            <article class="video" th:each="video : ${videos}">
+
+                <div class="thumbnail">
+                    ▶
+                </div>
+
+                <h2 th:text="${video.titulo}">
+                    Título do vídeo
+                </h2>
+
+                <p th:text="${video.descricao}">
+                    Descrição do vídeo
+                </p>
+
+                <a th:href="@{/video/{id}(id=${video.id})}"
+                   class="video-button">
+                    Assistir vídeo
+                </a>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        YouTube © 2005 - Broadcast Yourself.
+    </footer>
+
+</body>
+</html>
