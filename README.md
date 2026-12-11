@@ -9,7 +9,7 @@
 
 <hr>
 
-<h2>🛠️ Tecnologias</h2>
+<h2> Tecnologias</h2>
 
 <ul>
   <li>Java 17</li>
@@ -19,7 +19,7 @@
   <li>Maven</li>
 </ul>
 
-<h2>🚀 Executando o projeto</h2>
+<h2> Executando o projeto</h2>
 
 <p>Clone o repositório:</p>
 
@@ -33,7 +33,7 @@
 
 <pre><code>mvnw.cmd spring-boot:run</code></pre>
 
-<h2>🎯 Objetivo</h2>
+<h2> Objetivo</h2>
 
 <p>
   Este projeto tem como objetivo reproduzir a aparência e a experiência
